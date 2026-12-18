@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 
@@ -36,14 +36,49 @@ const slides = [
 export default function HeroSlideshow() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [cycle, setCycle] = useState(0);
+  const elapsedRef = useRef(0);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % slides.length);
-    }, SLIDE_DURATION);
-    return () => window.clearInterval(timer);
-  }, [paused, active]);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      setProgress(100);
+      return;
+    }
+    if (paused) return;
+
+    const startedAt = performance.now();
+    const elapsedAtStart = elapsedRef.current;
+    let frame = 0;
+
+    const tick = (now: number) => {
+      const elapsed = elapsedAtStart + (now - startedAt);
+      if (elapsed >= SLIDE_DURATION) {
+        elapsedRef.current = 0;
+        setProgress(0);
+        setActive((current) => (current + 1) % slides.length);
+        return;
+      }
+
+      elapsedRef.current = elapsed;
+      setProgress((elapsed / SLIDE_DURATION) * 100);
+      frame = window.requestAnimationFrame(tick);
+    };
+
+    frame = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+    };
+  }, [active, paused, cycle]);
+
+  const selectSlide = (index: number) => {
+    elapsedRef.current = 0;
+    setProgress(0);
+    setActive(index);
+    setCycle((current) => current + 1);
+  };
 
   return (
     <section
@@ -104,19 +139,19 @@ export default function HeroSlideshow() {
               type="button"
               aria-label={`Show slide ${index + 1}: ${slide.label}`}
               aria-pressed={active === index}
-              onClick={() => setActive(index)}
-              className={`hero-dot relative h-3 overflow-hidden rounded-full border border-white/25 transition-all duration-300 ${active === index ? "w-14 border-[#d4a857]/70 bg-white/10" : "w-3 bg-white/20 hover:bg-white/40"}`}
+              onClick={() => selectSlide(index)}
+              className={`hero-dot relative h-3 overflow-hidden rounded-full border border-white/25 transition-[width,border-color,background-color] duration-300 ${active === index ? "w-14 border-[#d4a857]/70 bg-white/10" : "w-3 bg-white/20 hover:bg-white/40"}`}
             >
-              {active === index && !paused && (
-                <span className="hero-dot-progress absolute inset-y-0 left-0 w-full origin-left rounded-full bg-[#d4a857]" />
-              )}
-              {active === index && paused && (
-                <span className="absolute inset-0 rounded-full bg-[#d4a857]" />
+              {active === index && (
+                <span
+                  className="hero-dot-progress absolute inset-y-0 left-0 w-full rounded-full bg-[#d4a857]"
+                  style={{ transform: `scaleX(${progress / 100})` }}
+                />
               )}
             </button>
           ))}
         </div>
-        <div className="hero-fade mt-3 text-[9px] font-bold uppercase tracking-[0.22em] text-gray-500">
+        <div className="hero-fade mt-3 text-[9px] font-bold uppercase tracking-[0.22em] text-gray-500" aria-live="polite">
           {slides[active].label} <span className="mx-2 text-[#d4a857]">/</span> {String(active + 1).padStart(2, "0")} — {String(slides.length).padStart(2, "0")}
         </div>
       </div>
