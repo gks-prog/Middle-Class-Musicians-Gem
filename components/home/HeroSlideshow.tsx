@@ -39,6 +39,7 @@ export default function HeroSlideshow() {
   const [progress, setProgress] = useState(0);
   const [cycle, setCycle] = useState(0);
   const elapsedRef = useRef(0);
+  const resetElapsedRef = useRef(false);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -70,7 +71,7 @@ export default function HeroSlideshow() {
 
     return () => {
       window.cancelAnimationFrame(frame);
-      if (!completed) {
+      if (!completed && !resetElapsedRef.current) {
         elapsedRef.current = Math.min(
           SLIDE_DURATION,
           elapsedRef.current + (performance.now() - startedAt),
@@ -80,6 +81,7 @@ export default function HeroSlideshow() {
   }, [active, paused, cycle]);
 
   const selectSlide = (index: number) => {
+    resetElapsedRef.current = true;
     elapsedRef.current = 0;
     setProgress(0);
     setActive(index);
