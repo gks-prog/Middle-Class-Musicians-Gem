@@ -49,10 +49,11 @@ export default function HeroSlideshow() {
     if (paused) return;
 
     const startedAt = performance.now();
+    const elapsedAtStart = elapsedRef.current;
     let frame = 0;
 
     const tick = (now: number) => {
-      const elapsed = elapsedRef.current + (now - startedAt);
+      const elapsed = elapsedAtStart + (now - startedAt);
       if (elapsed >= SLIDE_DURATION) {
         elapsedRef.current = 0;
         setProgress(0);
@@ -60,6 +61,7 @@ export default function HeroSlideshow() {
         return;
       }
 
+      elapsedRef.current = elapsed;
       setProgress((elapsed / SLIDE_DURATION) * 100);
       frame = window.requestAnimationFrame(tick);
     };
