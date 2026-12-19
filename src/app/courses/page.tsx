@@ -107,7 +107,7 @@ export default function CoursesPage() {
               </ul>
             </div>
 
-            <a href="https://wa.me/919315778147?text=Hi! I am interested in the MCM Academy courses." target="_blank" rel="noopener noreferrer" className={`w-full py-4 text-center rounded-xl font-bold uppercase tracking-widest text-sm transition-colors ${course.popular ? "bg-[#d4a857] text-black hover:bg-white" : "bg-white/5 text-white hover:bg-[#d4a857] hover:text-black"}`}>
+            <a href={`${siteConfig.whatsapp}?text=${encodeURIComponent("Hi! I am interested in the MCM Academy courses.")}`} target="_blank" rel="noopener noreferrer" className={`w-full py-4 text-center rounded-xl font-bold uppercase tracking-widest text-sm transition-colors ${course.popular ? "bg-[#d4a857] text-black hover:bg-white" : "bg-white/5 text-white hover:bg-[#d4a857] hover:text-black"}`}>
               Enroll Now
             </a>
           </div>
