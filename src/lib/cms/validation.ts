@@ -54,6 +54,8 @@ export function validateContent(value: unknown): StudioContent {
       return { id: text(row.id, "ID", 100), slug, title: text(row.title, "Article title", 180), excerpt: text(row.excerpt, "Summary", 320), content: text(row.content, "Article body", 30000), category: row.category as "rappers" | "producers", date };
     }),
   };
-  if (new Set(result.blogs.map(row => row.slug)).size !== result.blogs.length) throw new Error("Each article needs a different URL name.");\n  if (new Set(result.courses.map(row => row.slug)).size !== result.courses.length) throw new Error("Each course needs a different URL name.");\n  if (new Set(result.landingPages.map(row => row.slug)).size !== result.landingPages.length) throw new Error("Each landing page needs a different URL name.");
+  if (new Set(result.blogs.map(row => row.slug)).size !== result.blogs.length) throw new Error("Each article needs a different URL name.");
+  if (new Set(result.courses.map(row => row.slug)).size !== result.courses.length) throw new Error("Each course needs a different URL name.");
+  if (new Set(result.landingPages.map(row => row.slug)).size !== result.landingPages.length) throw new Error("Each landing page needs a different URL name.");
   return result;
 }
