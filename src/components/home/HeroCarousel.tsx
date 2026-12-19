@@ -43,15 +43,15 @@ export default function HeroCarousel() {
         touchStart.current = null;
       }} onTouchCancel={() => { touchStart.current = null; }}>
       {slides.map((slide, index) => <div key={slide.image} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}`} aria-hidden={active !== index} inert={active !== index} className="hero-panel relative flex w-full shrink-0 flex-col items-center pt-20 lg:flex-row lg:pt-0">
-        <div className="hero-photo relative h-64 w-[calc(100%_-_2rem)] shrink-0 overflow-hidden sm:h-80 lg:absolute lg:inset-y-8 lg:right-6 lg:h-auto lg:w-[53%]">
+        <div className="hero-photo relative h-64 w-[calc(100%_-_2rem)] shrink-0 overflow-hidden sm:h-80 lg:absolute lg:inset-y-10 lg:right-8 lg:h-auto lg:w-[52%]">
           <Image src={`/images/studio/${slide.image}.webp`} alt={slide.alt} fill preload={index === 0} sizes="(min-width: 1024px) 55vw, 100vw" className={slide.portrait ? "object-cover lg:object-contain" : "object-cover"} style={{ objectPosition: slide.position }} />
         </div>
         <div className="hero-shade pointer-events-none absolute inset-0 hidden lg:block" />
-        <div className="container relative mx-auto px-6 pb-36 pt-6 sm:px-10 lg:px-20 lg:pb-32 lg:pt-36">
+        <div className="container relative mx-auto px-6 pb-36 pt-6 sm:px-10 lg:px-20 lg:pb-32 lg:pt-32">
           <p className="mb-7 text-[10px] font-bold uppercase tracking-[0.2em] text-[#e4bd79] sm:text-xs">Uttam Nagar, New Delhi <span aria-hidden="true">/</span> Est. 2019</p>
           <p className="mb-4 font-head text-lg tracking-widest text-white/75">{slide.label}</p>
-          <h2 className="max-w-3xl lg:max-w-[55%] font-head text-[clamp(3rem,5.5vw,5.5rem)] leading-[0.98] tracking-tight"><span className="block">{slide.title}</span><span className="block text-[#e4bd79]">{slide.accent}</span></h2>
-          <p className="mb-8 mt-6 max-w-lg lg:max-w-[44%] text-sm leading-7 text-gray-200 sm:text-base">{slide.copy}</p>
+          <h2 className="max-w-3xl lg:max-w-[52%] font-head text-[clamp(3rem,5.1vw,5.25rem)] leading-[0.94] tracking-[-0.025em]"><span className="block">{slide.title}</span><span className="block text-[#e4bd79]">{slide.accent}</span></h2>
+          <p className="mb-8 mt-6 max-w-lg lg:max-w-[42%] text-sm leading-7 text-white/80 sm:text-base">{slide.copy}</p>
           <div className="flex flex-wrap gap-3">
             <a href={`${siteConfig.whatsapp}?text=${encodeURIComponent("Hi MCM, I’d like to discuss a studio session.")}`} target="_blank" rel="noopener noreferrer" className="button-primary">Book a session ↗</a>
             <Link href="/services" className="button-secondary">Explore services</Link>
@@ -63,7 +63,7 @@ export default function HeroCarousel() {
     <button type="button" className="carousel-control side-arrow hero-side-arrow right-2 sm:right-4" aria-label="Next hero slide" onClick={() => goTo(active + 1)}>→</button>
     <div className="absolute inset-x-0 bottom-[4.5rem] z-10">
       <div className="container mx-auto flex flex-wrap items-center gap-2 px-6 sm:px-10">
-        <div className="mx-2 flex gap-1" aria-label="Choose hero slide">{slides.map((slide, index) => <button key={slide.image} onClick={() => goTo(index)} aria-label={`Show slide ${index + 1}: ${slide.label}`} aria-pressed={active === index} className="flex h-11 w-7 items-center justify-center"><span className={`h-1 rounded-full transition-all ${active === index ? "w-7 bg-[#e4bd79]" : "w-3 bg-white/40"}`} /></button>)}</div>
+        <div className="mx-2 flex items-center gap-2" role="group" aria-label="Choose hero slide">{slides.map((slide, index) => <button key={slide.image} type="button" onClick={() => goTo(index)} aria-label={`Show slide ${index + 1}: ${slide.label}`} aria-pressed={active === index} className="group flex h-11 w-10 items-center justify-center rounded-full focus-visible:outline-offset-2"><span className={`hero-progress-track relative block h-[3px] overflow-hidden rounded-full transition-[width,background-color] duration-300 ${active === index ? "w-10 bg-white/20" : "w-3 bg-white/40 group-hover:bg-white/70"}`}>{active === index && <span key={`${active}-${playback.activity}`} className="hero-progress-fill absolute inset-0 origin-left rounded-full bg-[#e4bd79]" style={{ animationPlayState: playback.paused ? "paused" : "running" }} />}</span></button>)}</div>
         <span className="sr-only" aria-live={stopped ? "polite" : "off"}>Slide {active + 1} of {slides.length}: {slides[active].label}</span>
       </div>
     </div>
