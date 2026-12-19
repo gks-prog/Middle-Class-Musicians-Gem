@@ -89,9 +89,9 @@ export default function HomeContent({ content }: { content: StudioContent }) {
       {content.sections.reviews && <GoogleReviews reviews={content.reviews} />}
 
       {/* ECOSYSTEM FUNNEL */}
-      {content.sections.ecosystem && <section className="py-32 relative bg-[#07070a]">
+      {content.sections.ecosystem && <section className="relative bg-[#07070a] py-20 sm:py-24">
         <div className="container mx-auto px-6">
-          <div className="section-reveal mb-20 text-center md:text-left">
+          <div className="section-reveal mb-12 text-center md:text-left">
             <span className="text-[#d4a857] font-head tracking-[0.2em] uppercase text-sm block mb-4">01 / The Ecosystem</span>
             <h2 className="text-5xl md:text-7xl font-head leading-none">Everything you <em className="text-[#d4a857] not-italic text-glow">need.</em></h2>
           </div>
@@ -116,7 +116,7 @@ export default function HomeContent({ content }: { content: StudioContent }) {
       </section>}
 
       {/* INTERACTIVE PORTFOLIO SLIDER */}
-      {content.sections.visuals && portfolioVideos.length > 0 && <section className="py-32 bg-[#0c0c10] border-y border-white/5">
+      {content.sections.visuals && portfolioVideos.length > 0 && <section className="border-y border-white/5 bg-[#0c0c10] py-20 sm:py-24">
         <div className="container mx-auto px-6 mb-12">
           <div className="section-reveal flex flex-col md:flex-row justify-between items-center md:items-end gap-6">
             <div className="text-center md:text-left">
@@ -153,7 +153,7 @@ export default function HomeContent({ content }: { content: StudioContent }) {
         </div>
       </section>}
 
-      {content.sections.process && <section className="relative py-24 sm:py-32">
+      {content.sections.process && <section className="relative py-20 sm:py-24">
         <div className="container mx-auto px-6">
           <div className="section-reveal mb-14 max-w-2xl">
             <span className="eyebrow mb-4">03 / The Process</span>
@@ -176,9 +176,36 @@ export default function HomeContent({ content }: { content: StudioContent }) {
         </div>
       </section>}
 
+      <section className="border-y border-white/5 bg-[#101015] py-20 sm:py-24" aria-labelledby="academy-heading">
+        <div className="container mx-auto px-6">
+          <div className="section-reveal mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <span className="eyebrow mb-4">04 / MCM Academy</span>
+              <h2 id="academy-heading" className="font-head text-5xl leading-none sm:text-7xl">Learn the craft.<br /><span className="text-gold text-glow">Make the music.</span></h2>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-gray-400 sm:text-base">Structured, hands-on learning for artists and producers—from your first session in a DAW to release-ready mixes.</p>
+            </div>
+            <Link href="/courses" className="button-secondary shrink-0">Explore all courses ↗</Link>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              { number: "01", title: "Integrated Music Production", copy: "Build a complete workflow across music theory, DAW skills, arrangement, and vocal recording." },
+              { number: "02", title: "AI Music Production", copy: "Explore generative audio, prompt-led workflows, vocal transformation, and creative sampling." },
+              { number: "03", title: "Advanced Mix & Master", copy: "Develop confident EQ, compression, spatial processing, and mastering decisions." },
+            ].map((course) => (
+              <Link key={course.number} href="/courses" className="section-reveal group relative overflow-hidden rounded-2xl border border-white/10 bg-[#17171e] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#d4a857]/60 sm:p-8">
+                <span className="mb-8 block font-mono text-xs tracking-widest text-gold">{course.number} / COURSE</span>
+                <h3 className="mb-4 font-head text-3xl leading-tight text-white transition-colors group-hover:text-gold">{course.title}</h3>
+                <p className="text-sm leading-7 text-gray-400">{course.copy}</p>
+                <span className="mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold">View course <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {content.sections.testimonials && content.testimonials.length > 0 && <VideoTestimonials videos={content.testimonials} />}
 
-      {content.sections.faq && <section className="border-y border-white/5 bg-[#0c0c10] py-24 sm:py-32" id="frequently-asked-questions">
+      {content.sections.faq && <section className="border-y border-white/5 bg-[#0c0c10] py-20 sm:py-24" id="frequently-asked-questions">
         <div className="container mx-auto grid gap-14 px-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
           <div className="section-reveal lg:sticky lg:top-28 lg:self-start">
             <span className="eyebrow mb-4">04 / Direct Answers</span>
