@@ -19,11 +19,11 @@ gsap.registerPlugin(ScrollTrigger);
 const faqs = [
   {
     question: "What services does Middle Class Musicians offer?",
-    answer: "MCM Studio in Uttam Nagar, New Delhi offers recording, music production, mixing and mastering, custom type beats, music production courses, artist management, and video production.",
+    answer: "Middle Class Musicians is a recording studio in Om Vihar, Uttam Nagar, West Delhi. Services include vocal recording, music production, mixing and mastering, custom beats, music production courses, artist management, and video production.",
   },
   {
     question: "Where is MCM Studio located?",
-    answer: "The studio is in Uttam Nagar, New Delhi, Delhi 110059. Use the map link on this website for directions before your session.",
+    answer: "Middle Class Musicians is located at 261, Gali No. 19, Om Vihar Phase 1 Road, Phase 1A, Om Vihar, Uttam Nagar, New Delhi, Delhi 110059. Use the embedded Google map or directions link to navigate to the studio.",
   },
   {
     question: "How do I book a recording session?",
