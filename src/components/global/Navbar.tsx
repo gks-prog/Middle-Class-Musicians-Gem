@@ -56,7 +56,7 @@ export default function Navbar() {
             data-sound="hover"
             aria-label="Middle Class Musicians home"
           >
-            <img src="/icon.svg" alt="" width="34" height="34" className="h-[34px] w-[34px] rounded-lg" />
+            <img src="https://middleclassmusicians.in/favicon.png" alt="" width="34" height="34" className="h-[34px] w-[34px] shrink-0 rounded-lg object-contain" />
             <span className="max-w-[11rem] font-head text-[17px] leading-none tracking-wide text-white/95 sm:max-w-none sm:text-xl">Middle Class Musicians</span>
           </Link>
 
