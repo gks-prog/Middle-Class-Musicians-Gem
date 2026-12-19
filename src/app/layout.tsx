@@ -91,8 +91,8 @@ export default function RootLayout({
       knowsAbout: ["Recording", "Music production", "Mixing and mastering", "Custom type beats", "Artist management", "Video production"],
       address: {
         "@type": "PostalAddress",
-        streetAddress: siteConfig.address.locality,
-        addressLocality: siteConfig.address.city,
+        streetAddress: siteConfig.address.streetAddress,
+        addressLocality: siteConfig.address.locality,
         addressRegion: siteConfig.address.region,
         postalCode: siteConfig.address.postalCode,
         addressCountry: siteConfig.address.country,

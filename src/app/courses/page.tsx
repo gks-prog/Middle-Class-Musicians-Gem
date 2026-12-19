@@ -70,11 +70,16 @@ export default function CoursesPage() {
         },
       }))} />
       
-      <div className="text-center mb-24 max-w-3xl mx-auto">
-        <span className="text-[#d4a857] font-head tracking-[0.2em] uppercase text-sm block mb-4 gsap-reveal">MCM Academy</span>
-        <h1 className="text-5xl md:text-7xl font-head leading-none mb-6 gsap-reveal">Master Your <span className="text-[#d4a857]">Craft.</span></h1>
-        <p className="text-gray-400 text-lg gsap-reveal">Build a structured production workflow with guided practice, direct feedback, and modules organised around complete records—not disconnected tutorials.</p>
-      </div>
+      <header className="mx-auto mb-20 max-w-4xl text-center sm:mb-24" aria-labelledby="courses-page-title">
+        <span className="mb-4 block font-head text-sm uppercase tracking-[0.2em] text-[#d4a857] gsap-reveal">MCM Academy · Uttam Nagar, New Delhi</span>
+        <h1 id="courses-page-title" className="mb-5 font-head text-5xl leading-[0.95] sm:text-6xl md:text-7xl gsap-reveal">
+          Music Production Courses <span className="text-[#d4a857]">in Delhi.</span>
+        </h1>
+        <p className="mb-4 font-head text-2xl tracking-wide text-white/90 gsap-reveal sm:text-3xl">Master Your Craft.</p>
+        <p className="mx-auto max-w-2xl text-base leading-7 text-gray-400 gsap-reveal">
+          Learn music production, AI-assisted workflows, and professional mixing and mastering through structured courses in Delhi. Build complete records with guided practice and direct feedback.
+        </p>
+      </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
         {courses.map((course, idx) => (
@@ -102,7 +107,7 @@ export default function CoursesPage() {
               </ul>
             </div>
 
-            <a href="https://wa.me/919315778147?text=Hi! I am interested in the MCM Academy courses." target="_blank" rel="noopener noreferrer" className={`w-full py-4 text-center rounded-xl font-bold uppercase tracking-widest text-sm transition-colors ${course.popular ? "bg-[#d4a857] text-black hover:bg-white" : "bg-white/5 text-white hover:bg-[#d4a857] hover:text-black"}`}>
+            <a href={`${siteConfig.whatsapp}?text=${encodeURIComponent("Hi! I am interested in the MCM Academy courses.")}`} target="_blank" rel="noopener noreferrer" className={`w-full py-4 text-center rounded-xl font-bold uppercase tracking-widest text-sm transition-colors ${course.popular ? "bg-[#d4a857] text-black hover:bg-white" : "bg-white/5 text-white hover:bg-[#d4a857] hover:text-black"}`}>
               Enroll Now
             </a>
           </div>

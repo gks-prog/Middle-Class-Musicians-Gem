@@ -19,11 +19,11 @@ gsap.registerPlugin(ScrollTrigger);
 const faqs = [
   {
     question: "What services does Middle Class Musicians offer?",
-    answer: "MCM Studio in Uttam Nagar, New Delhi offers recording, music production, mixing and mastering, custom type beats, music production courses, artist management, and video production.",
+    answer: "Middle Class Musicians is a recording studio in Om Vihar, Uttam Nagar, West Delhi. Services include vocal recording, music production, mixing and mastering, custom beats, music production courses, artist management, and video production.",
   },
   {
     question: "Where is MCM Studio located?",
-    answer: "The studio is in Uttam Nagar, New Delhi, Delhi 110059. Use the map link on this website for directions before your session.",
+    answer: "Middle Class Musicians is located at 261, Gali No. 19, Om Vihar Phase 1 Road, Phase 1A, Om Vihar, Uttam Nagar, New Delhi, Delhi 110059. Use the embedded Google map or directions link to navigate to the studio.",
   },
   {
     question: "How do I book a recording session?",
@@ -204,6 +204,43 @@ export default function HomeContent({ content }: { content: StudioContent }) {
       </section>
 
       {content.sections.testimonials && content.testimonials.length > 0 && <VideoTestimonials videos={content.testimonials} />}
+
+      <section id="studio-location" className="border-y border-white/5 bg-[#101015] py-20 sm:py-24" aria-labelledby="studio-location-heading">
+        <div className="container mx-auto px-6">
+          <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <span className="eyebrow mb-4">Find the studio</span>
+              <h2 id="studio-location-heading" className="font-head text-5xl leading-none sm:text-7xl">Your next session,<br /><span className="text-gold">right here in Delhi.</span></h2>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-gray-400 sm:text-base">Visit Middle Class Musicians in Om Vihar, Uttam Nagar, West Delhi. Use the Google Business Profile map pin for accurate door-to-door directions.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="button-primary">Get directions ↗</a>
+              <a href={`tel:${siteConfig.phoneE164}`} className="button-secondary">Call the studio</a>
+            </div>
+          </div>
+          <div className="grid overflow-hidden rounded-3xl border border-white/10 bg-[#15151c] lg:grid-cols-[1.3fr_0.7fr]">
+            <div className="relative min-h-[320px] bg-[#0c0c10] sm:min-h-[420px]">
+              <iframe
+                title="Geographical Google map of Middle Class Musicians at 261, Gali No. 19, Om Vihar, Uttam Nagar, New Delhi"
+                src={siteConfig.mapEmbed}
+                width="100%"
+                height="100%"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            </div>
+            <div className="flex flex-col justify-center p-7 sm:p-10">
+              <span className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-gold">Middle Class Musicians</span>
+              <h3 className="mb-4 font-head text-4xl leading-none text-white">Om Vihar,<br />Uttam Nagar.</h3>
+              <address className="mb-6 text-sm not-italic leading-7 text-gray-400">{siteConfig.address.streetAddress}, New Delhi, Delhi 110059, India</address>
+              <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-fit items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold hover:text-white">Open in Google Maps <span aria-hidden="true">↗</span></a>
+              <p className="mt-6 border-t border-white/10 pt-5 text-sm text-gray-500">Call or WhatsApp: <a className="text-white hover:text-gold" href={`tel:${siteConfig.phoneE164}`}>{siteConfig.phoneDisplay}</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {content.sections.faq && <section className="border-y border-white/5 bg-[#0c0c10] py-20 sm:py-24" id="frequently-asked-questions">
         <div className="container mx-auto grid gap-14 px-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
