@@ -69,8 +69,12 @@ export default function Footer() {
       <div className="container mx-auto px-6 pt-14 pb-10">
         <div className="mb-16 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[0.8fr_0.55fr_1.65fr] lg:gap-10">
           <div>
-            <h3 className="mb-4 flex items-center gap-2 font-head text-4xl tracking-widest"><span className="text-[#d4a857]">MCM</span> STUDIO</h3>
-            <p className="mb-7 max-w-sm text-sm leading-relaxed text-gray-400">Music recording studio in Uttam Nagar, West Delhi for vocal recording, music production, mixing, mastering, and custom beats. Built for sound. Designed for vision.</p>
+            <a href="https://middleclassmusicians.in" aria-label="Middle Class Musicians official website" className="mb-5 inline-flex items-center gap-3 transition hover:opacity-80">
+              <img src="/icon.svg" alt="Middle Class Musicians logo" width="48" height="48" className="h-12 w-12 rounded-xl" />
+              <span className="max-w-[13rem] font-head text-2xl leading-[0.95] tracking-wide text-white">MIDDLE CLASS <span className="text-[#d4a857]">MUSICIANS</span></span>
+            </a>
+            <p className="mb-4 max-w-sm text-sm leading-relaxed text-gray-400">Music recording studio in Uttam Nagar, West Delhi for vocal recording, music production, mixing, mastering, and custom beats. Built for sound. Designed for vision.</p>
+            <a href="https://middleclassmusicians.in" className="mb-5 inline-flex min-h-10 items-center text-xs text-[#d4a857] transition hover:text-white">middleclassmusicians.in ↗</a>
             <div className="flex flex-wrap gap-6 text-xs font-bold uppercase tracking-[0.16em] text-gray-500">
               <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 transition hover:text-white"><InstagramIcon />Instagram</a>
               <a href={`tel:${siteConfig.phoneE164}`} className="inline-flex min-h-11 items-center gap-2 transition hover:text-white"><PhoneIcon />Call</a>
@@ -85,20 +89,12 @@ export default function Footer() {
           </nav>
 
           <section aria-labelledby="mcm-location-heading" className="min-w-0">
-            <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <span className="eyebrow mb-2">Visit the studio</span>
-                <h4 id="mcm-location-heading" className="font-head text-3xl text-white">Find MCM in Uttam Nagar</h4>
-                <address className="mt-2 max-w-xl text-sm not-italic leading-6 text-gray-400">{siteConfig.address.streetAddress}, New Delhi, Delhi 110059, India</address>
-              </div>
-              <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-[#d4a857]/40 px-5 text-xs font-bold uppercase tracking-widest text-[#d4a857] transition hover:bg-[#d4a857] hover:text-black">Get directions ↗</a>
-            </div>
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#15151c]">
-              <iframe title="Middle Class Musicians location map, Om Vihar Uttam Nagar Delhi" src={siteConfig.mapEmbed} width="100%" height="176" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="block h-44 w-full border-0" />
-              <div className="flex items-center justify-between gap-3 p-4">
-                <span className="text-xs text-gray-400">261, Gali No. 19, Om Vihar, Uttam Nagar</span>
-                <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs font-bold uppercase tracking-widest text-[#d4a857] hover:text-white">Directions ↗</a>
-              </div>
+            <span className="eyebrow mb-2 block">Visit the studio</span>
+            <h4 id="mcm-location-heading" className="mb-2 font-head text-3xl text-white">Find us in Uttam Nagar</h4>
+            <address className="mb-5 max-w-sm text-sm not-italic leading-6 text-gray-400">{siteConfig.address.streetAddress}, New Delhi, Delhi 110059, India</address>
+            <div className="w-full max-w-[240px] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#15151c] shadow-xl">
+              <iframe title="Middle Class Musicians location map, Om Vihar Uttam Nagar Delhi" src={siteConfig.mapEmbed} width="240" height="240" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="block aspect-square h-auto w-full border-0" />
+              <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 border-t border-white/10 px-3 text-xs font-bold uppercase tracking-widest text-[#d4a857] transition hover:bg-[#d4a857] hover:text-black">Get directions <span aria-hidden="true">↗</span></a>
             </div>
           </section>
         </div>
