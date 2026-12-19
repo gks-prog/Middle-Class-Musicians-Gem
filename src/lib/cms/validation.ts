@@ -45,6 +45,8 @@ export function validateContent(value: unknown): StudioContent {
       return { id: text(row.id, "ID", 100), author: text(row.author, "Reviewer name", 120), rating: Number(row.rating), text: text(row.text, "Review", 6000), sourceUrl, dateLabel: text(row.dateLabel ?? "", "Date", 100, true), sourceScreenshot: text(row.sourceScreenshot ?? "", "Source screenshot", 300, true) };
     }),
     testimonials: list(root.testimonials, "Testimonials").map(row => ({ id: text(row.id, "ID", 100), title: text(row.title, "Video accessibility label", 160), videoSrc: media(row.videoSrc, "Testimonial video") })),
+    courses: list(root.courses, "Courses").map(row => { const slug = text(row.slug, "Course URL", 120); if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Course URL must use lowercase hyphenated words."); if (typeof row.price !== "number" || !Number.isSafeInteger(row.price) || row.price < 0 || Number(row.price) > 10000000) throw new Error("Course price must be a valid INR amount."); if (!Array.isArray(row.features) || row.features.length > 30) throw new Error("Course features must be a list of up to 30 items."); return { id: text(row.id, "Course ID", 100), slug, title: text(row.title, "Course title", 160), duration: text(row.duration, "Course duration", 80), price: Number(row.price), description: text(row.description, "Course description", 1200), features: row.features.map((v: unknown) => text(v, "Course feature", 180)), active: row.active === true, popular: row.popular === true }; }),
+    landingPages: list(root.landingPages, "Landing pages").map(row => { const slug = text(row.slug, "Landing page URL", 120); if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || ["admin","api","courses","blogs","studio","services","portfolio"].includes(slug)) throw new Error("Choose a unique, available landing-page URL."); if (!Array.isArray(row.sections) || row.sections.length > 20) throw new Error("Landing pages support up to 20 content sections."); return { id: text(row.id, "Landing page ID", 100), slug, title: text(row.title, "SEO title", 180), description: text(row.description, "SEO description", 320), heading: text(row.heading, "Page heading", 180), intro: text(row.intro, "Page introduction", 3000), sections: row.sections.map((item: unknown) => { const section = record(item); return { heading: text(section.heading, "Section heading", 180), body: text(section.body, "Section body", 6000) }; }), published: row.published === true }; }),
     blogs: list(root.blogs, "Blogs").map(row => {
       const slug = text(row.slug, "Article URL name", 120);
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || ["rappers", "producers"].includes(slug)) throw new Error("Article URL names need lowercase words separated by hyphens.");
@@ -55,5 +57,7 @@ export function validateContent(value: unknown): StudioContent {
     }),
   };
   if (new Set(result.blogs.map(row => row.slug)).size !== result.blogs.length) throw new Error("Each article needs a different URL name.");
+  if (new Set(result.courses.map(row => row.slug)).size !== result.courses.length) throw new Error("Each course needs a different URL name.");
+  if (new Set(result.landingPages.map(row => row.slug)).size !== result.landingPages.length) throw new Error("Each landing page needs a different URL name.");
   return result;
 }
