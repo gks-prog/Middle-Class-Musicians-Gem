@@ -98,6 +98,7 @@ export default function Footer() {
               <p className="mb-5 text-sm leading-6 text-gray-400">Open the verified MCM Google Business pin for live navigation, nearby roads, and public-transport context.</p>
               <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#d4a857] px-5 text-xs font-bold uppercase tracking-widest text-black transition hover:bg-white">Open Google Maps ↗</a>
             </div>
+          </section>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 text-center text-xs font-semibold uppercase tracking-widest text-gray-600 sm:flex-row sm:text-left">
