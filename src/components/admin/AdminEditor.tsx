@@ -2,16 +2,16 @@
 import { useEffect, useState } from "react";
 import type { Snapshot, StudioContent } from "@/lib/cms/types";
 
-type Collection = "songs" | "visuals" | "testimonials" | "blogs" | "reviews";
+type Collection = "songs" | "visuals" | "testimonials" | "blogs" | "reviews" | "courses" | "landingPages";
 type Row = Record<string, string | number>;
 type Field = { key: string; label: string; kind?: "long" | "rating" | "category" | "date"; optional?: boolean };
-const labels: Record<Collection, string> = { songs: "Songs", visuals: "Latest visuals", testimonials: "Testimonials", blogs: "Blogs", reviews: "Google reviews" };
+const labels: Record<Collection, string> = { songs: "Songs", visuals: "Latest visuals", testimonials: "Testimonials", blogs: "Blogs", reviews: "Google reviews", courses: "Courses & pricing", landingPages: "Landing pages" };
 const fields: Record<Collection, Field[]> = {
   songs: [{ key: "title", label: "Song title" }, { key: "final", label: "Final audio URL" }, { key: "raw", label: "Raw audio URL", optional: true }],
   visuals: [{ key: "title", label: "Video title" }, { key: "artist", label: "Artist" }, { key: "id", label: "YouTube video ID (11 characters)" }],
   testimonials: [{ key: "title", label: "Accessibility label (not shown on the video)" }, { key: "videoSrc", label: "Direct video URL" }],
   blogs: [{ key: "title", label: "Article title" }, { key: "slug", label: "URL name, e.g. preparing-for-your-first-session" }, { key: "category", label: "Category", kind: "category" }, { key: "date", label: "Publication date", kind: "date", optional: true }, { key: "excerpt", label: "Short summary" }, { key: "content", label: "Article text — separate paragraphs with a blank line", kind: "long" }],
-  reviews: [{ key: "author", label: "Reviewer name" }, { key: "rating", label: "Stars", kind: "rating" }, { key: "text", label: "Original review wording", kind: "long" }, { key: "sourceUrl", label: "Original Google review / business profile URL" }],
+  reviews: [{ key: "author", label: "Reviewer name" }, { key: "rating", label: "Stars", kind: "rating" }, { key: "text", label: "Original review wording", kind: "long" }, { key: "sourceUrl", label: "Original Google review / business profile URL" }],\n  courses: [{ key: "title", label: "Course title" }, { key: "slug", label: "URL slug" }, { key: "duration", label: "Duration" }, { key: "price", label: "Price in INR" }, { key: "description", label: "Description", kind: "long" }, { key: "features", label: "Features (one per line)", kind: "long" }, { key: "active", label: "Active", kind: "toggle" }, { key: "popular", label: "Mark as popular", kind: "toggle" }],\n  landingPages: [{ key: "title", label: "SEO title" }, { key: "slug", label: "URL slug (will publish at /your-slug)" }, { key: "description", label: "SEO description", kind: "long" }, { key: "heading", label: "Main page heading" }, { key: "intro", label: "Introduction", kind: "long" }, { key: "sections", label: "Sections (one heading and paragraph per block)", kind: "long" }, { key: "published", label: "Publish page", kind: "toggle" }],
 };
 const sectionLabels: Record<keyof StudioContent["sections"], string> = { hero: "Hero slideshow", reviews: "Google reviews", ecosystem: "Services / Portfolio / Academy cards", visuals: "Latest visuals", process: "Our process", testimonials: "Video testimonials", faq: "Direct Answers / FAQ", portfolio: "Audio portfolio page", blogs: "Journal and blog articles" };
 function blank(tab: Collection): Row {
@@ -19,7 +19,7 @@ function blank(tab: Collection): Row {
   if (tab === "songs") return { id, title: "", raw: "", final: "" };
   if (tab === "visuals") return { id: "", title: "", artist: "" };
   if (tab === "testimonials") return { id, title: "Client video", videoSrc: "" };
-  if (tab === "reviews") return { id, author: "", rating: 5, text: "", sourceUrl: "", dateLabel: "", sourceScreenshot: "" };
+  if (tab === "reviews") return { id, author: "", rating: 5, text: "", sourceUrl: "", dateLabel: "", sourceScreenshot: "" };\n  if (tab === "courses") return { id, slug: "", title: "", duration: "", price: 0, description: "", features: "", active: true, popular: false };\n  if (tab === "landingPages") return { id, slug: "", title: "", description: "", heading: "", intro: "", sections: "", published: false };
   return { id, title: "", slug: "", category: "rappers", date: new Date().toISOString().slice(0,10), excerpt: "", content: "" };
 }
 export default function AdminEditor({ initial, email }: { initial: Snapshot; email: string }) {
@@ -38,7 +38,7 @@ export default function AdminEditor({ initial, email }: { initial: Snapshot; ema
   }, [dirty]);
   const rows = tab === "sections" ? [] : data[tab] as unknown as Row[];
   const updateRows = (next: Row[]) => {
-    if (tab !== "sections") setData(previous => ({ ...previous, [tab]: next }) as StudioContent);
+    if (tab !== "sections") setData(previous => ({ ...previous, [tab]: next.map(row => tab === "courses" ? { ...row, features: typeof row.features === "string" ? row.features.split("\\n").map(v => v.trim()).filter(Boolean) : row.features } : tab === "landingPages" ? { ...row, sections: typeof row.sections === "string" ? row.sections.split("\\n\\n").map(block => { const [heading, ...body] = block.split("\\n"); return { heading: heading || "", body: body.join("\\n") }; }) : row.sections } : row) }) as StudioContent);
     setNotice("");
   };
   const publish = async () => {
@@ -87,9 +87,9 @@ export default function AdminEditor({ initial, email }: { initial: Snapshot; ema
         <div className="space-y-5">{rows.map((row, index) => <details key={tab + "-" + index} open className="rounded-2xl border border-white/10 bg-[#15151c] p-5 sm:p-7">
           <summary className="cursor-pointer text-lg font-semibold">{String(row.title || row.author || "New item")}</summary>
           <div className="mt-5 grid gap-5 md:grid-cols-2">{fields[tab].map(field => <label key={field.key} className={`block text-sm text-gray-300 ${field.kind === "long" ? "md:col-span-2" : ""}`}>{field.label}{field.optional ? " (optional)" : ""}
-            {field.kind === "long" ? <textarea rows={tab === "blogs" ? 12 : 5} value={String(row[field.key] ?? "")} onChange={event => updateRows(rows.map((item, i) => i === index ? { ...item, [field.key]: event.target.value } : item))} className="form-control mt-2 w-full" /> :
+            {field.kind === "toggle" ? <input type="checkbox" checked={Boolean(row[field.key])} onChange={event => updateRows(rows.map((item, i) => i === index ? { ...item, [field.key]: event.target.checked } : item))} className="ml-3 h-5 w-5 accent-[#d4a857]" /> : field.kind === "long" ? <textarea rows={tab === "blogs" || tab === "landingPages" ? 12 : 5} value={String(row[field.key] ?? (tab === "courses" && field.key === "features" ? (Array.isArray(row.features) ? row.features.join("\\n") : "") : ""))} onChange={event => updateRows(rows.map((item, i) => i === index ? { ...item, [field.key]: field.key === "price" ? Number(event.target.value) : event.target.value } : item))} className="form-control mt-2 w-full" /> :
               field.kind === "rating" || field.kind === "category" ? <select value={String(row[field.key])} onChange={event => updateRows(rows.map((item, i) => i === index ? { ...item, [field.key]: field.kind === "rating" ? Number(event.target.value) : event.target.value } : item))} className="form-control mt-2 w-full">{(field.kind === "rating" ? ["1", "2", "3", "4", "5"] : ["rappers", "producers"]).map(option => <option key={option} value={option}>{option}</option>)}</select> :
-              <input type={field.kind === "date" ? "date" : "text"} value={String(row[field.key] ?? "")} onChange={event => updateRows(rows.map((item, i) => i === index ? { ...item, [field.key]: event.target.value } : item))} className="form-control mt-2 w-full" />}
+              <input type={field.kind === "date" ? "date" : field.key === "price" ? "number" : "text"} min={field.key === "price" ? 0 : undefined} value={String(row[field.key] ?? "")} onChange={event => updateRows(rows.map((item, i) => i === index ? { ...item, [field.key]: event.target.value } : item))} className="form-control mt-2 w-full" />}
           </label>)}</div>
           <div className="mt-5 flex flex-wrap gap-3">
             <button type="button" disabled={index === 0} className="min-h-11 rounded-xl border border-white/15 px-4 text-sm disabled:opacity-30" onClick={() => { const next = [...rows]; [next[index-1], next[index]] = [next[index], next[index-1]]; updateRows(next); }}>↑ Move up</button>
