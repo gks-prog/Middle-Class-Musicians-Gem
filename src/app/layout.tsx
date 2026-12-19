@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: "Middle Class Musicians | Music Recording Studio in Delhi",
-    template: "%s | MCM Studio",
+    template: "%s | Middle Class Musicians",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
