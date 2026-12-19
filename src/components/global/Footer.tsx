@@ -93,19 +93,11 @@ export default function Footer() {
               </div>
               <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-[#d4a857]/40 px-5 text-xs font-bold uppercase tracking-widest text-[#d4a857] transition hover:bg-[#d4a857] hover:text-black">Get directions ↗</a>
             </div>
-            <div className="relative h-64 overflow-hidden rounded-2xl border border-white/10 bg-[#15151c] sm:h-72">
-              <iframe
-                title="Map showing the exact Google Business Profile location of Middle Class Musicians in Om Vihar, Uttam Nagar, New Delhi"
-                src={siteConfig.mapEmbed}
-                width="100%"
-                height="100%"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full border-0"
-              />
+            <div className="rounded-2xl border border-white/10 bg-[#15151c] p-6">
+              <p className="mb-3 font-head text-2xl text-white">Plan your visit</p>
+              <p className="mb-5 text-sm leading-6 text-gray-400">Open the verified MCM Google Business pin for live navigation, nearby roads, and public-transport context.</p>
+              <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#d4a857] px-5 text-xs font-bold uppercase tracking-widest text-black transition hover:bg-white">Open Google Maps ↗</a>
             </div>
-          </section>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 text-center text-xs font-semibold uppercase tracking-widest text-gray-600 sm:flex-row sm:text-left">
