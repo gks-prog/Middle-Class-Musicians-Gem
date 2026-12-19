@@ -1,117 +1,42 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import StructuredData from "@/components/global/StructuredData";
+import { getPublicContent } from "@/lib/cms/server";
 import { siteConfig } from "@/lib/site";
 
-export default function CoursesPage() {
-  const container = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    gsap.fromTo(".gsap-reveal", 
-      { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: "power3.out" }
-    );
-
-    gsap.fromTo(".course-card", 
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: "power2.out", delay: 0.4 }
-    );
-  }, { scope: container });
-
-  const courses = [
-    {
-      title: "Integrated Production",
-      duration: "3 Months",
-      price: "₹25,000",
-      desc: "The complete pipeline. Go from zero to creating industry-standard tracks ready for Spotify.",
-      features: ["Music Theory Basics", "DAW Mastery (FL/Ableton)", "Arrangement & Structuring", "Vocal Recording Techniques"],
-      popular: true
-    },
-    {
-      title: "AI Music Production",
-      duration: "1 Month",
-      price: "₹10,000",
-      desc: "Leverage the future. Learn to use generative AI for vocal transformation, sampling, and stems.",
-      features: ["Prompt Engineering for Audio", "Voice-Swap.ai Workflows", "Suno Generative Loops", "Cleanvoice Editing"],
-      popular: false
-    },
-    {
-      title: "Advanced Mix & Master",
-      duration: "2 Months",
-      price: "₹18,000",
-      desc: "For existing producers. Achieve commercial loudness and width on par with industry hits.",
-      features: ["Advanced EQ & Compression", "Spatial Processing", "Analog Emulation", "Mastering Chains"],
-      popular: false
-    }
-  ];
-
+export default async function CoursesPage() {
+  const content = await getPublicContent();
+  const courses = content.courses.filter(course => course.active);
   return (
-    <div ref={container} className="pt-32 pb-20 container mx-auto px-6">
-      <StructuredData data={courses.map((course) => ({
-        "@context": "https://schema.org",
-        "@type": "Course",
-        name: course.title,
-        description: course.desc,
-        provider: {
-          "@type": "Organization",
-          name: "MCM Academy",
-          sameAs: siteConfig.url,
-        },
-        timeRequired: `P${course.duration.split(" ")[0]}M`,
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: course.price.replace(/[^0-9]/g, ""),
-          availability: "https://schema.org/InStock",
-          url: `${siteConfig.url}/courses`,
-        },
+    <main className="container mx-auto px-6 pb-24 pt-32">
+      <StructuredData data={courses.map(course => ({
+        "@context": "https://schema.org", "@type": "Course", name: course.title,
+        description: course.description, provider: { "@type": "Organization", name: "MCM Academy", sameAs: siteConfig.url },
+        offers: { "@type": "Offer", priceCurrency: "INR", price: course.price, availability: "https://schema.org/InStock", url: `${siteConfig.url}/courses` }
       }))} />
-      
-      <div className="text-center mb-24 max-w-3xl mx-auto">
-        <span className="text-[#d4a857] font-head tracking-[0.2em] uppercase text-sm block mb-4 gsap-reveal">MCM Academy</span>
-        <h1 className="text-5xl md:text-7xl font-head leading-none mb-6 gsap-reveal">Master Your <span className="text-[#d4a857]">Craft.</span></h1>
-        <p className="text-gray-400 text-lg gsap-reveal">Build a structured production workflow with guided practice, direct feedback, and modules organised around complete records—not disconnected tutorials.</p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-        {courses.map((course, idx) => (
-          <div key={idx} className={`course-card relative p-8 rounded-3xl bg-[#15151c] flex flex-col h-full border ${course.popular ? "border-[#d4a857]" : "border-white/10"}`}>
-            {course.popular && (
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#d4a857] text-black text-xs font-bold uppercase tracking-widest rounded-full">
-                Most Popular
-              </div>
-            )}
-            
-            <div className="mb-8">
-              <p className="text-gray-400 font-semibold uppercase tracking-widest text-xs mb-2">{course.duration}</p>
-              <h3 className="text-3xl font-head mb-4">{course.title}</h3>
-              <p className="text-gray-400 text-sm mb-6">{course.desc}</p>
-              <div className="text-4xl font-head text-[#d4a857]">{course.price}</div>
-            </div>
-
-            <div className="flex-grow">
-              <ul className="space-y-4 mb-8">
-                {course.features.map((feat, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-gray-300">
-                    <span className="text-[#d4a857] shrink-0">✓</span> {feat}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <a href="https://wa.me/919315778147?text=Hi! I am interested in the MCM Academy courses." target="_blank" rel="noopener noreferrer" className={`w-full py-4 text-center rounded-xl font-bold uppercase tracking-widest text-sm transition-colors ${course.popular ? "bg-[#d4a857] text-black hover:bg-white" : "bg-white/5 text-white hover:bg-[#d4a857] hover:text-black"}`}>
-              Enroll Now
-            </a>
-          </div>
-        ))}
-      </div>
-
-      <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-6 text-gray-500">
-        Course fees and modules shown here are the current website listing. Confirm the next batch, schedule, seat availability, and payment terms with MCM Academy before enrolling.
-      </p>
-    </div>
+      <header className="mx-auto mb-16 max-w-4xl text-center sm:mb-20" aria-labelledby="courses-page-title">
+        <span className="mb-4 block font-head text-sm uppercase tracking-[0.2em] text-[#d4a857]">MCM Academy · Uttam Nagar, New Delhi</span>
+        <h1 id="courses-page-title" className="mb-5 font-head text-5xl leading-[0.95] sm:text-6xl md:text-7xl">Music Production Courses <span className="text-[#d4a857]">in Delhi.</span></h1>
+        <p className="mb-4 font-head text-2xl tracking-wide text-white/90 sm:text-3xl">Master Your Craft.</p>
+        <p className="mx-auto max-w-2xl text-base leading-7 text-gray-400">Practical, guided training in music production, AI-assisted workflows, mixing and mastering. Compare the current course fees and choose the right learning path.</p>
+      </header>
+      <section aria-labelledby="course-fees-heading">
+        <div className="mb-10 text-center">
+          <span className="eyebrow mb-3 block">Transparent course fees</span>
+          <h2 id="course-fees-heading" className="font-head text-4xl sm:text-5xl">Courses &amp; Pricing</h2>
+          <p className="mt-3 text-sm text-gray-400">Choose a course. Discuss batch dates and availability with MCM Academy.</p>
+        </div>
+        {courses.length ? <div className="mx-auto grid max-w-6xl grid-cols-1 gap-7 lg:grid-cols-3">
+          {courses.map(course => <article key={course.id} className={`relative flex h-full flex-col rounded-3xl border bg-[#15151c] p-8 ${course.popular ? "border-[#d4a857]" : "border-white/10"}`}>
+            {course.popular && <span className="absolute -top-3 left-7 rounded-full bg-[#d4a857] px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-black">Featured course</span>}
+            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-gray-400">{course.duration}</p>
+            <h3 className="mb-4 font-head text-3xl">{course.title}</h3>
+            <p className="mb-7 min-h-20 text-sm leading-6 text-gray-400">{course.description}</p>
+            <p className="mb-7 font-head text-4xl text-[#d4a857]">₹{course.price.toLocaleString("en-IN")}</p>
+            <ul className="mb-8 flex-grow space-y-3">{course.features.map((feature,index) => <li key={index} className="flex gap-3 text-sm text-gray-300"><span className="text-[#d4a857]">✓</span>{feature}</li>)}</ul>
+            <a href={`${siteConfig.whatsapp}?text=${encodeURIComponent(`Hi! I am interested in the ${course.title} course at MCM Academy.`)}`} target="_blank" rel="noopener noreferrer" className={`w-full rounded-xl py-4 text-center text-sm font-bold uppercase tracking-widest transition-colors ${course.popular ? "bg-[#d4a857] text-black hover:bg-white" : "bg-white/5 text-white hover:bg-[#d4a857] hover:text-black"}`}>Enquire about course</a>
+          </article>)}
+        </div> : <p className="rounded-2xl border border-white/10 p-10 text-center text-gray-400">Course details are being updated. Contact MCM Academy for current availability.</p>}
+        <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-6 text-gray-500">Fees are shown in INR. Confirm batch schedule, seat availability, included sessions, and payment terms before enrolling.</p>
+      </section>
+    </main>
   );
 }

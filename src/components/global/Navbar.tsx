@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import SoundToggle from "./SoundToggle";
-import AuthNav from "./AuthNav";
 import { siteConfig } from "@/lib/site";
 
 const navLinks = [
@@ -57,8 +56,8 @@ export default function Navbar() {
             data-sound="hover"
             aria-label="Middle Class Musicians home"
           >
-            <span className="text-[#d4a857] transition group-hover:text-glow">MCM</span>
-            <span className="hidden text-white/90 sm:inline">Studio</span>
+            <img src="/icon.svg" alt="" width="34" height="34" className="h-[34px] w-[34px] rounded-lg" />
+            <span className="max-w-[11rem] font-head text-[17px] leading-none tracking-wide text-white/95 sm:max-w-none sm:text-xl">Middle Class Musicians</span>
           </Link>
 
           <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary navigation">
@@ -75,7 +74,6 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <AuthNav />
           </nav>
 
           <div className="relative z-50 flex items-center gap-2">
@@ -130,7 +128,6 @@ export default function Navbar() {
               <span className="font-body text-[10px] tracking-widest text-gray-600">0{index + 1}</span>
             </Link>
           ))}
-          <AuthNav mobile onNavigate={() => setIsOpen(false)} />
           <a
             href={`${siteConfig.whatsapp}?text=Hi%20MCM%2C%20I%20want%20to%20book%20a%20studio%20session.`}
             target="_blank"
