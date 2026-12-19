@@ -93,10 +93,12 @@ export default function Footer() {
               </div>
               <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-[#d4a857]/40 px-5 text-xs font-bold uppercase tracking-widest text-[#d4a857] transition hover:bg-[#d4a857] hover:text-black">Get directions ↗</a>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-[#15151c] p-6">
-              <p className="mb-3 font-head text-2xl text-white">Plan your visit</p>
-              <p className="mb-5 text-sm leading-6 text-gray-400">Open the verified MCM Google Business pin for live navigation, nearby roads, and public-transport context.</p>
-              <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#d4a857] px-5 text-xs font-bold uppercase tracking-widest text-black transition hover:bg-white">Open Google Maps ↗</a>
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#15151c]">
+              <iframe title="Middle Class Musicians location map, Om Vihar Uttam Nagar Delhi" src={siteConfig.mapEmbed} width="100%" height="176" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="block h-44 w-full border-0" />
+              <div className="flex items-center justify-between gap-3 p-4">
+                <span className="text-xs text-gray-400">261, Gali No. 19, Om Vihar, Uttam Nagar</span>
+                <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs font-bold uppercase tracking-widest text-[#d4a857] hover:text-white">Directions ↗</a>
+              </div>
             </div>
           </section>
         </div>
