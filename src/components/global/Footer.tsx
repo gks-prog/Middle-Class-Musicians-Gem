@@ -67,14 +67,13 @@ export default function Footer() {
       </div>
 
       <div className="container mx-auto px-6 pt-14 pb-10">
-        <div className="mb-16 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[0.8fr_0.55fr_1.65fr] lg:gap-10">
+        <div className="mb-16 grid grid-cols-1 items-start gap-12 md:grid-cols-2 lg:grid-cols-[1fr_0.65fr_1.2fr] lg:gap-10">
           <div>
-            <a href="https://middleclassmusicians.in" aria-label="Middle Class Musicians official website" className="mb-5 inline-flex items-center gap-3 transition hover:opacity-80">
-              <img src="/icon.svg" alt="Middle Class Musicians logo" width="48" height="48" className="h-12 w-12 rounded-xl" />
+            <div className="mb-5 flex items-center gap-3">
+              <img src="https://middleclassmusicians.in/favicon.png" alt="Middle Class Musicians logo" width="48" height="48" className="h-12 w-12 shrink-0 rounded-xl object-contain" />
               <span className="max-w-[13rem] font-head text-2xl leading-[0.95] tracking-wide text-white">MIDDLE CLASS <span className="text-[#d4a857]">MUSICIANS</span></span>
-            </a>
-            <p className="mb-4 max-w-sm text-sm leading-relaxed text-gray-400">Music recording studio in Uttam Nagar, West Delhi for vocal recording, music production, mixing, mastering, and custom beats. Built for sound. Designed for vision.</p>
-            <a href="https://middleclassmusicians.in" className="mb-5 inline-flex min-h-10 items-center text-xs text-[#d4a857] transition hover:text-white">middleclassmusicians.in ↗</a>
+            </div>
+            <p className="mb-7 max-w-sm text-sm leading-relaxed text-gray-400">Music recording studio in Uttam Nagar, West Delhi for vocal recording, music production, mixing, mastering, and custom beats. Built for sound. Designed for vision.</p>
             <div className="flex flex-wrap gap-6 text-xs font-bold uppercase tracking-[0.16em] text-gray-500">
               <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 transition hover:text-white"><InstagramIcon />Instagram</a>
               <a href={`tel:${siteConfig.phoneE164}`} className="inline-flex min-h-11 items-center gap-2 transition hover:text-white"><PhoneIcon />Call</a>
@@ -88,12 +87,12 @@ export default function Footer() {
             ))}
           </nav>
 
-          <section aria-labelledby="mcm-location-heading" className="min-w-0">
+          <section aria-labelledby="mcm-location-heading" className="flex min-w-0 flex-col items-start">
             <span className="eyebrow mb-2 block">Visit the studio</span>
             <h4 id="mcm-location-heading" className="mb-2 font-head text-3xl text-white">Find us in Uttam Nagar</h4>
             <address className="mb-5 max-w-sm text-sm not-italic leading-6 text-gray-400">{siteConfig.address.streetAddress}, New Delhi, Delhi 110059, India</address>
-            <div className="w-full max-w-[240px] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#15151c] shadow-xl">
-              <iframe title="Middle Class Musicians location map, Om Vihar Uttam Nagar Delhi" src={siteConfig.mapEmbed} width="240" height="240" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="block aspect-square h-auto w-full border-0" />
+            <div className="w-full max-w-[280px] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#15151c] shadow-xl">
+              <iframe title="Middle Class Musicians location map, Om Vihar Uttam Nagar Delhi" src={siteConfig.mapEmbed} width="280" height="280" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="block aspect-square h-auto w-full border-0" />
               <a href={siteConfig.maps} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 border-t border-white/10 px-3 text-xs font-bold uppercase tracking-widest text-[#d4a857] transition hover:bg-[#d4a857] hover:text-black">Get directions <span aria-hidden="true">↗</span></a>
             </div>
           </section>
