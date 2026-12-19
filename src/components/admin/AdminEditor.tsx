@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { Snapshot, StudioContent } from "@/lib/cms/types";
 
 type Collection = "songs" | "visuals" | "testimonials" | "blogs" | "reviews" | "courses" | "landingPages";
-type Row = Record<string, string | number>;
+type Row = Record<string, unknown>;
 type Field = { key: string; label: string; kind?: "long" | "rating" | "category" | "date" | "toggle"; optional?: boolean };
 const labels: Record<Collection, string> = { songs: "Songs", visuals: "Latest visuals", testimonials: "Testimonials", blogs: "Blogs", reviews: "Google reviews", courses: "Courses & pricing", landingPages: "Landing pages" };
 const fields: Record<Collection, Field[]> = {
