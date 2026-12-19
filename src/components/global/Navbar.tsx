@@ -56,8 +56,8 @@ export default function Navbar() {
             data-sound="hover"
             aria-label="Middle Class Musicians home"
           >
-            <span className="text-[#d4a857] transition group-hover:text-glow">MCM</span>
-            <span className="hidden text-white/90 sm:inline">Studio</span>
+            <img src="/icon.svg" alt="" width="34" height="34" className="h-[34px] w-[34px] rounded-lg" />
+            <span className="max-w-[11rem] font-head text-[17px] leading-none tracking-wide text-white/95 sm:max-w-none sm:text-xl">Middle Class Musicians</span>
           </Link>
 
           <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary navigation">
