@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Middle Class Musicians",
-  shortName: "MCM Studio",
+  shortName: "Middle Class Musicians",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://middleclassmusicians.in",
   description:
     "Middle Class Musicians is a music recording studio in Om Vihar, Uttam Nagar, West Delhi, New Delhi. Services include vocal recording, music production, mixing, mastering, custom beats and music production courses.",
