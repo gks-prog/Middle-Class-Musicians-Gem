@@ -4,6 +4,7 @@ import { getPublicContent } from "@/lib/cms/server";
 import { createPageMetadata } from "@/lib/metadata";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import StructuredData from "@/components/global/StructuredData";
+import BreadcrumbStructuredData from "@/components/global/BreadcrumbStructuredData";
 export const revalidate = 60;
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -19,6 +20,7 @@ export default async function BlogArticle({ params }: Props) {
   const article = content.sections.blogs ? content.blogs.find(row => row.slug === slug) : undefined;
   if (!article) notFound();
   return <article className="container mx-auto min-h-screen max-w-3xl px-6 pb-28 pt-32">
+    <BreadcrumbStructuredData items={[{ name: "Home", url: absoluteUrl("/") }, { name: "Journal", url: absoluteUrl("/blogs") }, { name: article.title, url: absoluteUrl("/blogs/" + article.slug) }]} />
     <StructuredData data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: article.title, description: article.excerpt, url: absoluteUrl("/blogs/" + article.slug), mainEntityOfPage: absoluteUrl("/blogs/" + article.slug), author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url }, publisher: { "@id": absoluteUrl("/#studio") }, ...(article.date ? { datePublished: article.date } : {}) }} />
     <Link href="/blogs" className="mb-10 inline-block text-sm text-gold">← Back to Journal</Link>
     <p className="eyebrow mb-4">For {article.category}</p>
