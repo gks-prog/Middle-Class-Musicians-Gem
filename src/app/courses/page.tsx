@@ -1,7 +1,8 @@
 import StructuredData from "@/components/global/StructuredData";
 import { createPageMetadata } from "@/lib/metadata";
 import { getPublicContent } from "@/lib/cms/server";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
+import BreadcrumbStructuredData from "@/components/global/BreadcrumbStructuredData";
 
 export const metadata = createPageMetadata({
   title: "Music Production Courses in Delhi | MCM Academy",
@@ -14,6 +15,7 @@ export default async function CoursesPage() {
   const courses = content.courses.filter(course => course.active);
   return (
     <main className="container mx-auto px-6 pb-24 pt-32">
+      <BreadcrumbStructuredData items={[{ name: "Home", url: absoluteUrl("/") }, { name: "Courses", url: absoluteUrl("/courses") }]} />
       <StructuredData data={courses.map(course => ({
         "@context": "https://schema.org", "@type": "Course", name: course.title,
         description: course.description, provider: { "@type": "Organization", name: "MCM Academy", sameAs: siteConfig.url },
