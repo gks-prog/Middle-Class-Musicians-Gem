@@ -1,8 +1,11 @@
 import { createPageMetadata } from "@/lib/metadata";
-export const metadata = createPageMetadata({ title: "Recording Studio in Uttam Nagar, West Delhi", description: "Explore the Middle Class Musicians recording and production space in Uttam Nagar, New Delhi, including its recording setup, monitoring environment and creative team.", path: "/studio" });
-export const metadata = createPageMetadata({ title: "Recording Studio in Uttam Nagar, West Delhi", description: "Explore the Middle Class Musicians recording and production space in Uttam Nagar, New Delhi, including its recording setup, monitoring environment and creative team.", path: "/studio" });
-
 import { siteConfig } from "@/lib/site";
+
+export const metadata = createPageMetadata({
+  title: "Recording Studio in Uttam Nagar, West Delhi",
+  description: "Explore the Middle Class Musicians recording and production space in Uttam Nagar, New Delhi, including its recording setup, monitoring environment and creative team.",
+  path: "/studio",
+});
 
 const gear = [
   { label: "Microphone", value: "RØDE NT1-A", detail: "Detailed vocal capture" },
