@@ -7,6 +7,7 @@ import SoundToggle from "./SoundToggle";
 import { siteConfig } from "@/lib/site";
 
 const navLinks = [
+  { name: "Home", path: "/" },
   { name: "Studio", path: "/studio" },
   { name: "Services", path: "/services" },
   { name: "Portfolio", path: "/portfolio" },
@@ -38,7 +39,7 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
-  const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
+  const isActive = (path: string) => path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`);
 
   return (
     <>
