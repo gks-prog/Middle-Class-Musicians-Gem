@@ -9,19 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bgPrimary: "#07070a",
-        bgSecondary: "#0c0c10",
-        surface: "#15151c",
-        textPrimary: "#f5f5f7",
-        gold: "#d4a857",
-        goldSoft: "#f1d292",
+        bgPrimary: "#090b10",
+        bgSecondary: "#11161e",
+        surface: "#191f28",
+        textPrimary: "#f2efe9",
+        gold: "#bd9564",
+        goldSoft: "#d8bd98",
       },
       fontFamily: {
         head: ["var(--font-head)"],
         body: ["var(--font-body)"],
       },
       backgroundImage: {
-        'radial-gradient': 'radial-gradient(circle at 50% 0%, rgba(212, 168, 87, 0.15), transparent 60%)',
+        'radial-gradient': 'radial-gradient(circle at 50% 0%, rgba(154, 168, 183, 0.10), transparent 60%)',
       }
     },
   },
