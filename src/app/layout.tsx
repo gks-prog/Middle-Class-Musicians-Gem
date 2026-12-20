@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    images: [{ url: siteConfig.logo, width: 512, height: 512, alt: "Middle Class Musicians logo" }],
+    images: [{ url: siteConfig.logo, alt: "Middle Class Musicians logo" }],
     title: "Middle Class Musicians | Music Recording Studio in Delhi",
     description: siteConfig.description,
   },
@@ -94,7 +94,6 @@ export default function RootLayout({
       telephone: siteConfig.phoneE164,
       logo: siteConfig.logo,
       image: siteConfig.logo,
-      priceRange: "₹₹",
       hasMap: siteConfig.maps,
       knowsAbout: [
         "Vocal recording",
@@ -123,8 +122,7 @@ export default function RootLayout({
         telephone: siteConfig.phoneE164,
         contactType: "customer service",
         areaServed: "IN",
-        availableLanguage: ["English", "Hindi"],
-      },
+        },
       sameAs: [siteConfig.instagram, siteConfig.googleReviews, siteConfig.maps],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
