@@ -1,3 +1,9 @@
+import { createPageMetadata } from "@/lib/metadata";
+import StructuredData from "@/components/global/StructuredData";
+import { absoluteUrl, siteConfig } from "@/lib/site";
+
+export const metadata = createPageMetadata({ title: "Music Recording, Mixing & Production Services in Delhi", description: "Explore vocal recording, custom beat production, music production, mixing and mastering, and songwriting support at Middle Class Musicians in Uttam Nagar, West Delhi.", path: "/services" });
+
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 
@@ -39,6 +45,7 @@ const services = [
 export default function ServicesPage() {
   return (
     <div className="pb-24 pt-32 sm:pb-32 sm:pt-40">
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "ItemList", name: "Music recording and production services at Middle Class Musicians", itemListElement: services.map((service, index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "Service", name: service.title, description: service.description, provider: { "@id": absoluteUrl("/#studio") }, areaServed: "New Delhi" } })) }} />
       <section className="container mx-auto px-6">
         <div className="grid items-end gap-10 border-b border-white/10 pb-14 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
