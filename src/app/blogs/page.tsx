@@ -1,8 +1,13 @@
-import { createPageMetadata } from "@/lib/metadata";
-export const metadata = createPageMetadata({ title: "Music Recording & Production Journal | MCM", description: "Practical articles on vocal recording, music production, mixing, mastering and creative workflows for rappers and producers.", path: "/blogs" });
-export const metadata = createPageMetadata({ title: "Music Recording & Production Journal | MCM", description: "Practical articles on vocal recording, music production, mixing, mastering and creative workflows for rappers and producers.", path: "/blogs" });
 import Link from "next/link";
 import { getPublicContent } from "@/lib/cms/server";
+import { createPageMetadata } from "@/lib/metadata";
+
+export const metadata = createPageMetadata({
+  title: "Music Recording & Production Journal | MCM",
+  description: "Practical articles on vocal recording, music production, mixing, mastering and creative workflows for rappers and producers.",
+  path: "/blogs",
+});
+
 export const revalidate = 60;
 export default async function BlogsPage() {
   const content = await getPublicContent();
