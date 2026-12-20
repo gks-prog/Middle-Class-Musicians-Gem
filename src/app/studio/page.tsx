@@ -1,5 +1,6 @@
 import { createPageMetadata } from "@/lib/metadata";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
+import BreadcrumbStructuredData from "@/components/global/BreadcrumbStructuredData";
 
 export const metadata = createPageMetadata({
   title: "Recording Studio in Uttam Nagar, West Delhi",
@@ -28,6 +29,7 @@ function Waveform({ reverse = false }: { reverse?: boolean }) {
 export default function StudioPage() {
   return (
     <div className="pb-24 pt-32 sm:pb-32 sm:pt-40">
+      <BreadcrumbStructuredData items={[{ name: "Home", url: absoluteUrl("/") }, { name: "Studio", url: absoluteUrl("/studio") }]} />
       <section className="container mx-auto px-6 text-center">
         <span className="eyebrow mb-6">The Room · The Signal · The People</span>
         <h1 className="mx-auto max-w-6xl font-head text-6xl uppercase leading-[0.9] sm:text-8xl lg:text-9xl">
