@@ -1,12 +1,13 @@
-import { createPageMetadata } from "@/lib/metadata";
-export const metadata = createPageMetadata({ title: "Music Recording, Mixing & Production Services in Delhi", description: "Explore vocal recording, custom beat production, music production, mixing and mastering, and songwriting support at Middle Class Musicians in Uttam Nagar, West Delhi.", path: "/services" });
+import Link from "next/link";
 import StructuredData from "@/components/global/StructuredData";
+import { createPageMetadata } from "@/lib/metadata";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
-export const metadata = createPageMetadata({ title: "Music Recording, Mixing & Production Services in Delhi", description: "Explore vocal recording, custom beat production, music production, mixing and mastering, and songwriting support at Middle Class Musicians in Uttam Nagar, West Delhi.", path: "/services" });
-
-import Link from "next/link";
-import { siteConfig } from "@/lib/site";
+export const metadata = createPageMetadata({
+  title: "Music Recording, Mixing & Production Services in Delhi",
+  description: "Explore vocal recording, custom beat production, music production, mixing and mastering, and songwriting support at Middle Class Musicians in Uttam Nagar, West Delhi.",
+  path: "/services",
+});
 
 const services = [
   {
