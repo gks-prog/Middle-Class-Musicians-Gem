@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPublicContent } from "@/lib/cms/server";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
+import StructuredData from "@/components/global/StructuredData";
+import BreadcrumbStructuredData from "@/components/global/BreadcrumbStructuredData";
 
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -15,6 +17,8 @@ export default async function ManagedLandingPage({ params }: Props) {
   const page = (await getPublicContent()).landingPages.find(item => item.slug === slug && item.published);
   if (!page) notFound();
   return <main className="container mx-auto max-w-5xl px-6 pb-24 pt-36">
+    <BreadcrumbStructuredData items={[{ name: "Home", url: absoluteUrl("/") }, { name: page.title, url: absoluteUrl("/" + page.slug) }]} />
+    <StructuredData data={{ "@context": "https://schema.org", "@type": "WebPage", name: page.title, description: page.description, url: absoluteUrl("/" + page.slug), isPartOf: { "@id": absoluteUrl("/#website") }, about: { "@id": absoluteUrl("/#studio") }, inLanguage: "en-IN" }} />
     <header className="mb-16 max-w-3xl">
       <span className="eyebrow mb-5 block">Middle Class Musicians · New Delhi</span>
       <h1 className="font-head text-5xl leading-tight sm:text-7xl">{page.heading}</h1>
