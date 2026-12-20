@@ -1,5 +1,6 @@
 import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({ title: "Music Production Courses in Delhi | MCM Academy", description: "Compare practical music production, AI music production, and mixing and mastering courses at MCM Academy in Uttam Nagar, New Delhi. View current fees and course details.", path: "/courses" });
+export const metadata = createPageMetadata({ title: "Music Production Courses in Delhi | MCM Academy", description: "Compare practical music production, AI music production, and mixing and mastering courses at MCM Academy in Uttam Nagar, New Delhi. View current fees and course details.", path: "/courses" });
 
 import StructuredData from "@/components/global/StructuredData";
 import { getPublicContent } from "@/lib/cms/server";
