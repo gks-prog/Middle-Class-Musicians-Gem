@@ -13,7 +13,6 @@ export const siteConfig = {
   googleReviews: "https://share.google/2ig5EfQ69dRmQu5qb",
   placeId: "ChIJOwEe00oFDTkRqoWdxFzxms8",
   logo: "https://middleclassmusicians.in/favicon.png",
-  email: undefined,
   address: {
     streetAddress: "261, Gali No. 19, Om Vihar Phase 1 Road, Phase 1A, Om Vihar",
     locality: "Om Vihar, Uttam Nagar",
