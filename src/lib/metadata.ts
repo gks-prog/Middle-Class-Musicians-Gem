@@ -23,9 +23,11 @@ export function createPageMetadata({ title, description, path, noIndex = false }
       title,
       description,
       url,
+      images: [{ url: siteConfig.logo, alt: "Middle Class Musicians logo" }],
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
+      images: [siteConfig.logo],
       title,
       description,
     },
