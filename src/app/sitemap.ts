@@ -5,9 +5,11 @@ export const revalidate = 60;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await getPublicContent();
   const routes = ["/", "/studio", "/services", "/courses", ...(content.sections.portfolio ? ["/portfolio"] : []), ...(content.sections.blogs ? ["/blogs", "/blogs/rappers", "/blogs/producers"] : [])];
+  const reservedRoutes = new Set(routes);
+  const publishedLandingPages = content.landingPages.filter(page => page.published && page.slug && !reservedRoutes.has(`/${page.slug}`));
+  const blogRoutes = content.sections.blogs ? content.blogs.filter(article => article.slug).map(article => `/blogs/${article.slug}`) : [];
+  const uniqueRoutes = [...new Set([...routes, ...blogRoutes, ...publishedLandingPages.map(page => `/${page.slug}`)])];
   return [
-    ...routes.map(route => ({ url: absoluteUrl(route), changeFrequency: "weekly" as const, priority: route === "/" ? 1 : 0.7 })),
-    ...(content.sections.blogs ? content.blogs.map(article => ({ url: absoluteUrl("/blogs/" + article.slug), changeFrequency: "monthly" as const, priority: 0.6 })) : []),
-    ...content.landingPages.filter(page => page.published).map(page => ({ url: absoluteUrl("/" + page.slug), changeFrequency: "monthly" as const, priority: 0.65 })),
+    ...uniqueRoutes.map(route => ({ url: absoluteUrl(route), changeFrequency: "weekly" as const, priority: route === "/" ? 1 : 0.7 })),
   ];
 }
