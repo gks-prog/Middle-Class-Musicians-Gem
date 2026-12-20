@@ -57,6 +57,13 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --mcm-ink: #090b10;
+    --mcm-panel: #11161e;
+    --mcm-surface: #191f28;
+    --mcm-ivory: #f2efe9;
+    --mcm-muted: #a6adb6;
+    --mcm-slate: #9aa8b7;
+    --mcm-brass: #bd9564;
   }
 
   html {
@@ -64,7 +71,9 @@
   }
 
   body {
-    @apply bg-[#07070a] text-[#f5f5f7] antialiased overflow-x-hidden selection:bg-[#d4a857] selection:text-black;
+    @apply antialiased overflow-x-hidden selection:bg-[#9aa8b7] selection:text-[#090b10];
+    background: var(--mcm-ink);
+    color: var(--mcm-ivory);
     min-width: 320px;
     text-rendering: optimizeLegibility;
   }
