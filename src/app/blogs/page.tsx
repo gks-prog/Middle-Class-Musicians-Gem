@@ -1,3 +1,5 @@
+import { createPageMetadata } from "@/lib/metadata";
+export const metadata = createPageMetadata({ title: "Music Recording & Production Journal | MCM", description: "Practical articles on vocal recording, music production, mixing, mastering and creative workflows for rappers and producers.", path: "/blogs" });
 import Link from "next/link";
 import { getPublicContent } from "@/lib/cms/server";
 export const revalidate = 60;
