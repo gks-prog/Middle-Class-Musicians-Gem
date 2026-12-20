@@ -16,7 +16,7 @@
 @keyframes testimonial-open { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
 .hero-shade { background: linear-gradient(90deg, rgba(7,7,10,.94) 0%, rgba(7,7,10,.78) 32%, rgba(7,7,10,.12) 78%), linear-gradient(0deg, #07070a 0%, transparent 22%); }
 .carousel-control { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #ffffff40; border-radius: 50%; background: #07070a80; }
-.carousel-control:hover { background: #d4a857; color: #07070a; }
+.carousel-control:hover { background: #9aa8b7; border-color: #9aa8b7; color: #090b10; }
 .side-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 20; background: #07070acc; backdrop-filter: blur(8px); box-shadow: 0 4px 20px #0006; }
 .hero-side-arrow { top: 13rem; }
 .hero-photo { border-radius: 1.5rem; }
@@ -78,7 +78,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #d4a857;
+    outline: 2px solid #9aa8b7;
     outline-offset: 4px;
   }
 
@@ -230,3 +230,8 @@
     display: none;
   }
 }
+
+
+/* MCM refined palette: cool slate carries secondary emphasis; brass is reserved for moments that matter. */
+[class~="text-[#d4a857]"] { color: var(--mcm-slate) !important; }
+[class~="text-[#e4bd79]"] { color: var(--mcm-slate) !important; }
