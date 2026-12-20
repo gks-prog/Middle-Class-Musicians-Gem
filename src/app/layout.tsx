@@ -26,7 +26,7 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Middle Class Musicians | Music Recording Studio in Delhi",
+    default: "Music Recording Studio in Uttam Nagar, Delhi | Middle Class Musicians",
     template: "%s | Middle Class Musicians",
   },
   description: siteConfig.description,
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: siteConfig.name,
     images: [{ url: siteConfig.logo, alt: "Middle Class Musicians logo" }],
-    title: "Middle Class Musicians | Music Recording Studio in Delhi",
+    title: "Music Recording Studio in Uttam Nagar, Delhi | Middle Class Musicians",
     description: siteConfig.description,
   },
   twitter: {
@@ -135,18 +135,14 @@ export default function RootLayout({
           ["Songwriting support", "/services"],
           ["Music production courses", "/courses"],
         ].map(([name, path]) => ({
-          "@type": "OfferCatalog",
-          name,
+          "@type": "Offer",
           url: absoluteUrl(path),
-          itemListElement: [{
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name,
-              provider: { "@id": studioId },
-              areaServed: "New Delhi",
-            },
-          }],
+          itemOffered: {
+            "@type": "Service",
+            name,
+            provider: { "@id": studioId },
+            areaServed: "New Delhi",
+          },
         })),
       },
     },
